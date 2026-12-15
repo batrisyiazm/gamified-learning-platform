@@ -28,7 +28,7 @@ const destinations = [
     description: "Discover nature's secrets and explore experiments.",
     subject: "Science",
     level: "Level 2",
-    status: "locked",
+    status: "unlocked",
     reward: 150,
     progress: 0,
     color: "green",
@@ -70,10 +70,18 @@ export default function Dashboard() {
   const selected = destinations.find((item) => item.id === selectedId);
 
   const enterWorld = () => {
-    if (selected.status === "unlocked") {
+  if (selected.status !== "unlocked") return;
+
+  switch (selected.id) {
+    case "math":
       navigate("/math-kingdom");
-    }
-  };
+      break;
+
+    case "science":
+      navigate("/science-forest");
+      break;
+  }
+};
 
   return (
     <div className="adventure-app">
